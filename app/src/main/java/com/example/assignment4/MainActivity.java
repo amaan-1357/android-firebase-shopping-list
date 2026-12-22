@@ -79,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
         adapter = new FirebaseRecyclerAdapter<Item, ItemViewHolder>(options) {
             @Override
             protected void onBindViewHolder(@NonNull ItemViewHolder holder, int position, @NonNull Item model) {
-                holder.bind(model, getRef(position).getKey());
+                holder.bind(model, getRef(position));
             }
 
             @NonNull
@@ -135,18 +135,12 @@ public class MainActivity extends AppCompatActivity {
             deleteButton = itemView.findViewById(R.id.deleteButton);
         }
 
-        public void bind(Item item, String itemId) {
+        public void bind(Item item, DatabaseReference itemRef) {
             itemName.setText(item.getName());
             itemQuantity.setText(String.valueOf(item.getQuantity()));
             itemPrice.setText(String.valueOf(item.getPrice()));
 
-            deleteButton.setOnClickListener(v -> {
-                // Delete the item from Firebase
-                DatabaseReference itemRef = FirebaseDatabase.getInstance()
-                        .getReference("shopping_list")
-                        .child(itemId);
-                itemRef.removeValue();
-            });
+            deleteButton.setOnClickListener(v -> itemRef.removeValue());
         }
     }
 }
